@@ -190,8 +190,22 @@
     notify('Demo payout request added. No money was transferred.');
   }
 
+
+  function renderAnalytics(){
+    const days=Number(document.getElementById('analytics-range').value);
+    const periodTx=transactions.filter(tx=>{const age=(new Date('2026-11-29T23:59:00')-new Date(tx.date.replace(' ','T')+':00'))/86400000;return age<days;});
+    const successful=periodTx.filter(tx=>tx.status==='successful'),pending=periodTx.filter(tx=>tx.status==='pending'),failed=periodTx.filter(tx=>tx.status==='failed'),refunded=periodTx.filter(tx=>tx.status==='refunded');
+    const sum=list=>list.reduce((total,tx)=>total+tx.amount,0),volume=sum(successful),attempts=periodTx.length;
+    document.getElementById('analytics-period-caption').textContent='Last '+days+' days';document.getElementById('analytics-volume').textContent=money(volume);document.getElementById('analytics-count').textContent=successful.length.toLocaleString('en-ZA');document.getElementById('analytics-average').textContent=money(successful.length?Math.round(volume/successful.length):0);document.getElementById('analytics-success-rate').textContent=(attempts?Math.round(successful.length/attempts*100):0)+'%';document.getElementById('analytics-attempts').textContent=attempts+' payment attempts';document.getElementById('outcome-total').textContent=attempts;
+    [['success',successful],['pending',pending],['failed',failed],['refunded',refunded]].forEach(([key,list])=>{document.getElementById('outcome-'+key+'-count').textContent=list.length;document.getElementById('outcome-'+key).style.width=(attempts?list.length/attempts*100:0)+'%';});
+    const methods=['Card','Instant EFT','Payment link'];document.getElementById('analytics-method-list').innerHTML=methods.map(method=>{const value=sum(successful.filter(tx=>tx.method===method)),pct=volume?Math.round(value/volume*100):0;return '<div class="method-analytics-row"><div class="method-analytics-head"><span>'+method+'</span><strong>'+money(value)+' · '+pct+'%</strong></div><div class="method-analytics-track"><i style="width:'+pct+'%"></i></div></div>';}).join('');
+    const amounts=successful.map(tx=>tx.amount);document.getElementById('analytics-highest').textContent=money(amounts.length?Math.max(...amounts):0);document.getElementById('analytics-lowest').textContent=money(amounts.length?Math.min(...amounts):0);document.getElementById('analytics-refunds').textContent=money(sum(refunded));document.getElementById('analytics-pending-value').textContent=money(sum(pending));
+    const sorted=[...successful].sort((a,b)=>a.date.localeCompare(b.date)),points=sorted.length?sorted.map((tx,i)=>[i/(Math.max(1,sorted.length-1))*700,Math.max(8,180-(tx.amount/Math.max(1,...amounts))*155)]):[[0,180],[700,180]],line=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    document.getElementById('analytics-volume-chart').innerHTML='<path class="analytics-area-path" d="'+line+' L700 190 L0 190Z"/><path class="analytics-line-path" d="'+line+'"/>';document.getElementById('analytics-x-start').textContent=days===7?'23 Nov':days===30?'30 Oct':'31 Aug';document.getElementById('analytics-x-end').textContent='29 Nov';
+  }
+
   function switchView(view) {
-    if (!['overview','transactions','payment-links','payouts'].includes(view)) {
+    if (!['overview','transactions','payment-links','payouts','analytics'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -204,17 +218,20 @@
     document.getElementById('transactions-view').hidden=view!=='transactions';
     document.getElementById('payment-links-view').hidden=view!=='payment-links';
     document.getElementById('payouts-view').hidden=view!=='payouts';
+    document.getElementById('analytics-view').hidden=view!=='analytics';
     document.getElementById('export-button').hidden=view!=='overview';
     document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
     if(view==='transactions')renderTransactions();
     if(view==='payment-links')renderPaymentLinks();
     if(view==='payouts')renderPayouts();
+    if(view==='analytics')renderAnalytics();
   }
 
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
   document.getElementById('create-link-button').addEventListener('click',openLinkModal);
   document.getElementById('request-payout').addEventListener('click',requestDemoPayout);
+  document.getElementById('analytics-range').addEventListener('change',renderAnalytics);
   document.getElementById('payout-status-filter').addEventListener('change',renderPayouts);
   document.getElementById('edit-payout-account').addEventListener('click',()=>notify('Bank account management will be available during merchant onboarding.'));
   document.getElementById('new-payment-link').addEventListener('click',openLinkModal);
