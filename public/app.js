@@ -205,7 +205,7 @@
   }
 
   function switchView(view) {
-    if (!['overview','transactions','payment-links','payouts','analytics','settings'].includes(view)) {
+    if (!['overview','transactions','payment-links','payouts','analytics','settings','developers'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -299,7 +299,7 @@
   const developerStorageKey='shift-demo-developer-v1';
   const developerSamples={
     curl:'curl https://api.shift.example/v1/health \\\n  -H "Authorization: Bearer YOUR_SECRET_KEY"',
-    node:'const response = await fetch("https://api.shift.example/v1/health", {\\n  headers: { Authorization: "Bearer YOUR_SECRET_KEY" }\\n});\\nconst data = await response.json();\\nconsole.log(data);'
+    node:'const response = await fetch("https://api.shift.example/v1/health", {\n  headers: { Authorization: "Bearer YOUR_SECRET_KEY" }\n});\nconst data = await response.json();\nconsole.log(data);'
   };
   function developerState(){try{return JSON.parse(localStorage.getItem(developerStorageKey)||'{"webhooks":[]}');}catch{return {webhooks:[]};}}
   function saveDeveloperState(state){localStorage.setItem(developerStorageKey,JSON.stringify(state));}
