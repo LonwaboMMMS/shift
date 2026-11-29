@@ -87,8 +87,75 @@
     notify('Demo transaction report exported.');
   }
 
+
+  const paymentLinks = [
+    {id:'LNK-000103',title:'Website design deposit',description:'Deposit for website design project',reference:'WEB-DEP-103',amount:450000,amountType:'fixed',status:'active',created:'2026-11-28'},
+    {id:'LNK-000102',title:'Brand identity package',description:'Brand identity design services',reference:'BRAND-102',amount:1250000,amountType:'fixed',status:'active',created:'2026-11-25'},
+    {id:'LNK-000101',title:'Consultation session',description:'Customer chooses the consultation fee',reference:'CONSULT-101',amount:null,amountType:'customer',status:'paused',created:'2026-11-20'}
+  ];
+  const linkMoney = cents => cents == null ? 'Customer enters amount' : money(cents);
+  const linkUrl = link => location.origin + '/pay/' + link.id.toLowerCase();
+  const escapeHTML = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function renderPaymentLinks() {
+    const search=document.getElementById('link-search').value.trim().toLowerCase();
+    const status=document.getElementById('link-status-filter').value;
+    const filtered=paymentLinks.filter(link=>(link.title+' '+link.id+' '+link.reference).toLowerCase().includes(search)&&(status==='all'||link.status===status));
+    document.getElementById('payment-links-body').innerHTML=filtered.map(link=>`<tr>
+      <td><span class="link-title-cell">${escapeHTML(link.title)}</span><span class="link-url-cell">${linkUrl(link)}</span></td>
+      <td class="link-amount">${linkMoney(link.amount)}</td><td>${new Date(link.created+'T12:00:00').toLocaleDateString('en-ZA',{day:'2-digit',month:'short',year:'numeric'})}</td>
+      <td><span class="link-status ${link.status}">${statusLabel(link.status)}</span></td>
+      <td><div class="link-actions"><button class="link-action" data-link-action="copy" data-link-id="${link.id}">Copy</button><button class="link-action" data-link-action="toggle" data-link-id="${link.id}">${link.status==='active'?'Pause':'Activate'}</button><button class="link-action" data-link-action="delete" data-link-id="${link.id}">Delete</button></div></td></tr>`).join('');
+    document.getElementById('links-empty').hidden=filtered.length!==0;
+    document.querySelector('.links-table').style.display=filtered.length?'':'none';
+    document.getElementById('links-count').textContent=filtered.length+(filtered.length===1?' link':' links');
+    document.getElementById('links-total').textContent=paymentLinks.length;
+    document.getElementById('links-active').textContent=paymentLinks.filter(link=>link.status==='active').length;
+    document.getElementById('links-payments').textContent='0';
+  }
+  function openLinkModal() {
+    document.getElementById('payment-link-form').reset();
+    document.getElementById('fixed-amount-wrap').hidden=false;
+    document.getElementById('link-amount').required=true;
+    document.getElementById('amount-hint').textContent='The customer will pay this exact amount.';
+    document.getElementById('link-modal').hidden=false;
+    document.getElementById('link-title').focus();
+  }
+  function closeLinkModal(){document.getElementById('link-modal').hidden=true;}
+  function createPaymentLink(event) {
+    event.preventDefault();
+    const form=event.currentTarget;
+    const data=new FormData(form);
+    const amountType=data.get('amount-type');
+    const amount=amountType==='fixed'?Math.round(Number(data.get('amount'))*100):null;
+    if(amountType==='fixed'&&(!Number.isFinite(amount)||amount<=0)){notify('Enter a valid amount greater than zero.');return;}
+    const id='LNK-'+String(Date.now()).slice(-6);
+    const slug=id.toLowerCase();
+    paymentLinks.unshift({id,title:String(data.get('title')).trim(),description:String(data.get('description')||'').trim(),reference:String(data.get('reference')||'').trim(),amount,amountType,status:'active',created:new Date().toISOString().slice(0,10)});
+    renderPaymentLinks();
+    closeLinkModal();
+    notify('Demo payment link created. Checkout is not live yet.');
+    const created=paymentLinks[0];
+    const url=linkUrl(created);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>notify('Demo link created and copied.')).catch(()=>{});}
+  }
+  async function handleLinkAction(event) {
+    const button=event.target.closest('[data-link-action]');
+    if(!button)return;
+    const link=paymentLinks.find(item=>item.id===button.dataset.linkId);
+    if(!link)return;
+    if(button.dataset.linkAction==='copy'){
+      try{await navigator.clipboard.writeText(linkUrl(link));notify('Demo link copied.');}
+      catch{notify(linkUrl(link));}
+    } else if(button.dataset.linkAction==='toggle'){
+      link.status=link.status==='active'?'paused':'active';renderPaymentLinks();notify('Payment link '+(link.status==='active'?'activated':'paused')+'.');
+    } else if(button.dataset.linkAction==='delete'){
+      if(!confirm('Delete this demo payment link?'))return;
+      paymentLinks.splice(paymentLinks.indexOf(link),1);renderPaymentLinks();notify('Demo payment link deleted.');
+    }
+  }
+
   function switchView(view) {
-    if (view !== 'overview' && view !== 'transactions') {
+    if (!['overview','transactions','payment-links'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -99,14 +166,28 @@
     document.getElementById('page-subtitle').textContent=labels[view][1];
     document.getElementById('overview-view').hidden=view!=='overview';
     document.getElementById('transactions-view').hidden=view!=='transactions';
+    document.getElementById('payment-links-view').hidden=view!=='payment-links';
     document.getElementById('export-button').hidden=view!=='overview';
-    document.getElementById('create-link-button').hidden=view!=='overview';
+    document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
     if(view==='transactions')renderTransactions();
+    if(view==='payment-links')renderPaymentLinks();
   }
 
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
-  document.getElementById('create-link-button').addEventListener('click',()=>notify('Payment link creation will be added in the Payment Links module.'));
+  document.getElementById('create-link-button').addEventListener('click',openLinkModal);
+  document.getElementById('new-payment-link').addEventListener('click',openLinkModal);
+  document.getElementById('close-link-modal').addEventListener('click',closeLinkModal);
+  document.getElementById('cancel-link').addEventListener('click',closeLinkModal);
+  document.getElementById('link-modal').addEventListener('click',event=>{if(event.target.id==='link-modal')closeLinkModal();});
+  document.getElementById('payment-link-form').addEventListener('submit',createPaymentLink);
+  document.querySelectorAll('input[name="amount-type"]').forEach(input=>input.addEventListener('change',event=>{
+    const fixed=event.target.value==='fixed';document.getElementById('fixed-amount-wrap').hidden=!fixed;document.getElementById('link-amount').required=fixed;document.getElementById('amount-hint').textContent=fixed?'The customer will pay this exact amount.':'The customer will enter the amount on the checkout page.';
+  }));
+  document.getElementById('link-search').addEventListener('input',renderPaymentLinks);
+  document.getElementById('link-status-filter').addEventListener('change',renderPaymentLinks);
+  document.getElementById('payment-links-body').addEventListener('click',handleLinkAction);
+  document.getElementById('clear-link-filters').addEventListener('click',()=>{document.getElementById('link-search').value='';document.getElementById('link-status-filter').value='all';renderPaymentLinks();});
   document.getElementById('export-button').addEventListener('click',exportTransactions);
   document.getElementById('transactions-export').addEventListener('click',exportTransactions);
   document.getElementById('transaction-search').addEventListener('input',renderTransactions);
