@@ -152,6 +152,63 @@
             <section class="panel analytics-insights-panel"><div class="panel-header"><div><h2>Performance snapshot</h2><p>Key figures for this reporting period.</p></div></div><div class="insight-row"><span>Highest transaction</span><strong id="analytics-highest">R 0.00</strong></div><div class="insight-row"><span>Lowest transaction</span><strong id="analytics-lowest">R 0.00</strong></div><div class="insight-row"><span>Refunded value</span><strong id="analytics-refunds">R 0.00</strong></div><div class="insight-row"><span>Pending value</span><strong id="analytics-pending-value">R 0.00</strong></div></section></div>
           <p class="transactions-disclaimer">Figures are calculated from sample transaction records. Live reporting and downloadable analytics will be connected to the Shift API later.</p>
         </section>
+        <section id="settings-view" class="settings-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Settings are saved in this browser only. They are not yet connected to a merchant account or Shift database.</span></div>
+          <div class="settings-layout">
+            <aside class="settings-nav panel" aria-label="Settings sections">
+              <button class="settings-tab active" data-settings-tab="profile">Personal profile</button>
+              <button class="settings-tab" data-settings-tab="business">Business details</button>
+              <button class="settings-tab" data-settings-tab="notifications">Notifications</button>
+              <button class="settings-tab" data-settings-tab="security">Security</button>
+            </aside>
+            <div class="settings-content">
+              <section class="panel settings-panel" data-settings-panel="profile">
+                <div class="settings-panel-heading"><div><h2>Personal profile</h2><p>Update the contact details associated with your Shift workspace.</p></div><span class="settings-tag">PROFILE</span></div>
+                <form id="profile-settings-form" class="settings-form">
+                  <div class="settings-fields">
+                    <label class="settings-field">First name<input class="form-control" name="firstName" value="Sample" required maxlength="60"></label>
+                    <label class="settings-field">Last name<input class="form-control" name="lastName" value="Merchant" required maxlength="60"></label>
+                    <label class="settings-field">Email address<input class="form-control" name="email" type="email" value="merchant@example.test" required></label>
+                    <label class="settings-field">Phone number<input class="form-control" name="phone" type="tel" value="+27 00 000 0000"></label>
+                    <label class="settings-field settings-field-wide">Job title<input class="form-control" name="jobTitle" value="Account owner" maxlength="80"></label>
+                  </div>
+                  <div class="settings-form-footer"><span>Changes apply to this browser preview.</span><button class="button button-primary" type="submit">Save changes</button></div>
+                </form>
+              </section>
+              <section class="panel settings-panel" data-settings-panel="business" hidden>
+                <div class="settings-panel-heading"><div><h2>Business details</h2><p>Manage the business information displayed in your merchant workspace.</p></div><span class="settings-tag">BUSINESS</span></div>
+                <form id="business-settings-form" class="settings-form">
+                  <div class="settings-fields">
+                    <label class="settings-field settings-field-wide">Registered business name<input class="form-control" name="businessName" value="Sample Merchant (Pty) Ltd" required maxlength="120"></label>
+                    <label class="settings-field">Trading name<input class="form-control" name="tradingName" value="Sample Merchant" maxlength="120"></label>
+                    <label class="settings-field">Registration number<input class="form-control" name="registration" placeholder="Not provided"></label>
+                    <label class="settings-field">Business email<input class="form-control" name="businessEmail" type="email" value="accounts@example.test"></label>
+                    <label class="settings-field">Business phone<input class="form-control" name="businessPhone" type="tel" placeholder="+27"></label>
+                    <label class="settings-field settings-field-wide">Business address<textarea class="form-control" name="address" rows="3" placeholder="Street, suburb, city and postal code"></textarea></label>
+                  </div>
+                  <div class="settings-form-footer"><span>Verification and legal checks are not available in preview mode.</span><button class="button button-primary" type="submit">Save business details</button></div>
+                </form>
+              </section>
+              <section class="panel settings-panel" data-settings-panel="notifications" hidden>
+                <div class="settings-panel-heading"><div><h2>Notifications</h2><p>Choose which account updates you would like to receive.</p></div><span class="settings-tag">PREFERENCES</span></div>
+                <div class="settings-preferences">
+                  <label class="preference-row"><span><strong>Successful payments</strong><small>Get notified when a customer completes a payment.</small></span><input type="checkbox" name="paymentNotifications" checked></label>
+                  <label class="preference-row"><span><strong>Failed payments</strong><small>Know when a payment attempt needs attention.</small></span><input type="checkbox" name="failedNotifications" checked></label>
+                  <label class="preference-row"><span><strong>Payout updates</strong><small>Receive updates when payouts are processed or paid.</small></span><input type="checkbox" name="payoutNotifications" checked></label>
+                  <label class="preference-row"><span><strong>Product announcements</strong><small>Hear about new Shift features and improvements.</small></span><input type="checkbox" name="productUpdates"></label>
+                </div>
+                <div class="settings-form-footer"><span>Preferences are stored locally in this preview.</span><button class="button button-primary" id="save-notifications" type="button">Save preferences</button></div>
+              </section>
+              <section class="panel settings-panel" data-settings-panel="security" hidden>
+                <div class="settings-panel-heading"><div><h2>Security</h2><p>Review account security options and integration access.</p></div><span class="settings-tag">ACCOUNT</span></div>
+                <div class="security-item"><div><strong>Password</strong><small>Password changes will be handled by secure account authentication.</small></div><button class="button button-secondary" id="security-password" type="button">Password settings</button></div>
+                <div class="security-item"><div><strong>Two-factor authentication</strong><small>Add another layer of protection when signing in.</small></div><span class="settings-status">Not configured</span></div>
+                <div class="security-item"><div><strong>API credentials</strong><small>Create and manage keys for your integrations.</small></div><button class="button button-secondary" id="security-api" type="button">Open developers</button></div>
+                <p class="settings-security-note">Authentication, password changes, two-factor setup and API key management are not active in this preview. Do not enter real passwords or secret keys here.</p>
+              </section>
+            </div>
+          </div>
+        </section>
         <section id="payouts-view" class="payouts-view" hidden>
           <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Payout figures and bank details below are illustrative. No funds can be withdrawn and no bank transfer will be made.</span></div>
           <div class="payout-stats">
