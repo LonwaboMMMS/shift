@@ -220,6 +220,7 @@
     document.getElementById('payouts-view').hidden=view!=='payouts';
     document.getElementById('analytics-view').hidden=view!=='analytics';
     document.getElementById('settings-view').hidden=view!=='settings';
+    document.getElementById('developers-view').hidden=view!=='developers';
     document.getElementById('export-button').hidden=view!=='overview';
     document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
@@ -292,6 +293,35 @@
   document.getElementById('security-password').addEventListener('click',()=>notify('Secure password management will be available when account authentication is connected.'));
   document.getElementById('security-api').addEventListener('click',()=>switchView('developers'));
   restoreSettings();
+
+
+  // Developer tools are a local UI preview; no real credentials or webhook delivery.
+  const developerStorageKey='shift-demo-developer-v1';
+  const developerSamples={
+    curl:'curl https://api.shift.example/v1/health \\\n  -H "Authorization: Bearer YOUR_SECRET_KEY"',
+    node:'const response = await fetch("https://api.shift.example/v1/health", {\\n  headers: { Authorization: "Bearer YOUR_SECRET_KEY" }\\n});\\nconst data = await response.json();\\nconsole.log(data);'
+  };
+  function developerState(){try{return JSON.parse(localStorage.getItem(developerStorageKey)||'{"webhooks":[]}');}catch{return {webhooks:[]};}}
+  function saveDeveloperState(state){localStorage.setItem(developerStorageKey,JSON.stringify(state));}
+  function renderWebhooks(){
+    const state=developerState(),list=document.getElementById('webhook-list');
+    if(!state.webhooks.length){list.innerHTML='<div class="developer-empty"><strong>No webhook endpoints</strong><span>Add an HTTPS endpoint to prepare your integration. No events will be sent in preview mode.</span></div>';return;}
+    list.innerHTML=state.webhooks.map(item=>'<div class="webhook-row"><div><strong>'+escapeHTML(item.description||'Webhook endpoint')+'</strong><span>'+escapeHTML(item.url)+'</span><small>Preview endpoint · Delivery inactive</small></div><button class="link-action" data-remove-webhook="'+item.id+'" type="button">Remove</button></div>').join('');
+  }
+  document.getElementById('create-api-key').addEventListener('click',()=>notify('Real API key generation is not available until secure server-side key management is implemented.'));
+  document.querySelectorAll('[data-copy-demo]').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.dataset.copyDemo);notify('Sample placeholder copied. It cannot authenticate requests.');}catch{notify('Clipboard access is unavailable.');}}));
+  document.querySelectorAll('[data-env]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.env==='live'){notify('Live credentials are not available yet.');return;}document.querySelectorAll('[data-env]').forEach(item=>item.classList.toggle('active',item===button));document.getElementById('developer-env-label').textContent='Test environment';}));
+  document.getElementById('add-webhook').addEventListener('click',()=>{document.getElementById('webhook-form-wrap').hidden=false;document.getElementById('webhook-form').elements.url.focus();});
+  document.getElementById('cancel-webhook').addEventListener('click',()=>{document.getElementById('webhook-form-wrap').hidden=true;document.getElementById('webhook-form').reset();});
+  document.getElementById('webhook-form').addEventListener('submit',event=>{
+    event.preventDefault();const form=event.currentTarget,url=form.elements.url.value.trim();
+    if(!url.startsWith('https://')){notify('Webhook endpoints must use HTTPS.');return;}
+    const state=developerState();state.webhooks.unshift({id:'wh_'+Date.now(),url,description:form.elements.description.value.trim()});saveDeveloperState(state);renderWebhooks();form.reset();document.getElementById('webhook-form-wrap').hidden=true;notify('Demo webhook endpoint saved locally. Delivery is not active.');
+  });
+  document.getElementById('webhook-list').addEventListener('click',event=>{const button=event.target.closest('[data-remove-webhook]');if(!button)return;const state=developerState();state.webhooks=state.webhooks.filter(item=>item.id!==button.dataset.removeWebhook);saveDeveloperState(state);renderWebhooks();notify('Demo endpoint removed.');});
+  document.querySelectorAll('[data-code-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-code-tab]').forEach(item=>item.classList.toggle('active',item===button));document.getElementById('developer-code-sample').textContent=developerSamples[button.dataset.codeTab];}));
+  document.getElementById('copy-code-sample').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('developer-code-sample').textContent);notify('Example copied. Remember: the URL is a placeholder.');}catch{notify('Clipboard access is unavailable.');}});
+  renderWebhooks();
 
   document.addEventListener('click',event=>{if(sidebar && sidebar.classList.contains('open')&&!sidebar.contains(event.target)&&!event.target.closest('#mobile-menu'))sidebar.classList.remove('open');});
 })();
