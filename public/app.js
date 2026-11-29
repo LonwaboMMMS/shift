@@ -1,6 +1,10 @@
 // Shift merchant dashboard and transaction workspace. All records are illustrative demo data.
 (() => {
   const toast = document.getElementById('toast');
+  // Initialise the mobile navigation before optional dashboard modules.
+  const mobileMenu = document.getElementById('mobile-menu');
+  const sidebar = document.getElementById('sidebar');
+  if (mobileMenu && sidebar) mobileMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
   let toastTimer;
   function notify(message) {
     toast.textContent = message;
@@ -155,7 +159,7 @@
   }
 
   function switchView(view) {
-    if (!['overview','transactions','payment-links'].includes(view)) {
+    if (!['overview','payment-links'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -189,14 +193,16 @@
   document.getElementById('payment-links-body').addEventListener('click',handleLinkAction);
   document.getElementById('clear-link-filters').addEventListener('click',()=>{document.getElementById('link-search').value='';document.getElementById('link-status-filter').value='all';renderPaymentLinks();});
   document.getElementById('export-button').addEventListener('click',exportTransactions);
-  document.getElementById('transactions-export').addEventListener('click',exportTransactions);
+  const transactionsExport = document.getElementById('transactions-export');
+  if (transactionsExport) transactionsExport.addEventListener('click',exportTransactions);
   document.getElementById('transaction-search').addEventListener('input',renderTransactions);
   document.getElementById('transaction-status').addEventListener('change',renderTransactions);
   document.getElementById('transaction-method').addEventListener('change',renderTransactions);
   document.getElementById('all-transactions-body').addEventListener('click',event=>{const button=event.target.closest('[data-transaction-id]');if(button)showTransaction(button.dataset.transactionId);});
-  document.getElementById('clear-transaction-filters').addEventListener('click',()=>{document.getElementById('transaction-search').value='';document.getElementById('transaction-status').value='all';document.getElementById('transaction-method').value='all';renderTransactions();});
+  const clearTransactionFilters = document.getElementById('clear-transaction-filters');
+  if (clearTransactionFilters) clearTransactionFilters.addEventListener('click',()=>{document.getElementById('transaction-search').value='';document.getElementById('transaction-status').value='all';document.getElementById('transaction-method').value='all';renderTransactions();});
   document.getElementById('dismiss-notice').addEventListener('click',()=>document.querySelector('.demo-notice').remove());
   document.getElementById('chart-range').addEventListener('change',event=>notify('Showing illustrative '+(event.target.value==='7'?'7 days':event.target.value==='30'?'30 days':'90 days')+' activity. Live reporting is not connected yet.'));
-  document.getElementById('mobile-menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-  document.addEventListener('click',event=>{const sidebar=document.getElementById('sidebar');if(sidebar.classList.contains('open')&&!sidebar.contains(event.target)&&!event.target.closest('#mobile-menu'))sidebar.classList.remove('open');});
+
+  document.addEventListener('click',event=>{if(sidebar && sidebar.classList.contains('open')&&!sidebar.contains(event.target)&&!event.target.closest('#mobile-menu'))sidebar.classList.remove('open');});
 })();
