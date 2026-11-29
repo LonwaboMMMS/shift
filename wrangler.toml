@@ -1,12 +1,9 @@
 name = "shift"
-main = "src/worker.js"
 compatibility_date = "2026-11-29"
+pages_build_output_dir = "./public"
 
-[assets]
- directory = "./public"
- binding = "ASSETS"
-
-[[d1_databases]]
- binding = "DB"
- database_name = "shift-db"
- database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# Add the D1 database binding here after creating shift-db in Cloudflare:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "shift-db"
+# database_id = "YOUR_ACTUAL_D1_DATABASE_ID"
