@@ -159,7 +159,7 @@
   }
 
   function switchView(view) {
-    if (!['overview','payment-links'].includes(view)) {
+    if (!['overview','transactions','payment-links'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
