@@ -204,7 +204,7 @@
     document.getElementById('analytics-volume-chart').innerHTML='<path class="analytics-area-path" d="'+line+' L700 190 L0 190Z"/><path class="analytics-line-path" d="'+line+'"/>';document.getElementById('analytics-x-start').textContent=days===7?'23 Nov':days===30?'30 Oct':'31 Aug';document.getElementById('analytics-x-end').textContent='29 Nov';
   }
 
-  function switchView(view) {
+  function switchView(view, updateAddress = true) {
     if (!['overview','transactions','payment-links','payouts','analytics','settings','developers'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
@@ -224,6 +224,7 @@
     document.getElementById('export-button').hidden=view!=='overview';
     document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
+    if(updateAddress && location.hash !== '#'+view) history.replaceState(null, '', '#'+view);
     if(view==='transactions')renderTransactions();
     if(view==='payment-links')renderPaymentLinks();
     if(view==='payouts')renderPayouts();
@@ -231,6 +232,7 @@
   }
 
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
+  window.addEventListener('hashchange',()=>switchView(location.hash.slice(1)||'overview',false));
   document.getElementById('create-link-button').addEventListener('click',openLinkModal);
   document.getElementById('request-payout').addEventListener('click',requestDemoPayout);
   document.getElementById('analytics-range').addEventListener('change',renderAnalytics);
@@ -322,6 +324,9 @@
   document.querySelectorAll('[data-code-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-code-tab]').forEach(item=>item.classList.toggle('active',item===button));document.getElementById('developer-code-sample').textContent=developerSamples[button.dataset.codeTab];}));
   document.getElementById('copy-code-sample').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('developer-code-sample').textContent);notify('Example copied. Remember: the URL is a placeholder.');}catch{notify('Clipboard access is unavailable.');}});
   renderWebhooks();
+
+  // Restore the selected dashboard section when the page is refreshed or opened from a link.
+  switchView(location.hash.slice(1) || 'overview', false);
 
   document.addEventListener('click',event=>{if(sidebar && sidebar.classList.contains('open')&&!sidebar.contains(event.target)&&!event.target.closest('#mobile-menu'))sidebar.classList.remove('open');});
 })();
