@@ -30,3 +30,36 @@ body{margin:0;min-width:320px;background:#101114;font-size:14px}button,select{fo
 
 /* Transaction status uses the API-style 'successful' value. */
 .status-pill.successful{background:#193027;color:#73cda2}
+
+
+/* Payouts workspace */
+.payout-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:19px 0}
+.payout-stats article{padding:17px 18px;background:#191a1e;border:1px solid #2d2e33;border-radius:9px;display:grid;gap:9px}
+.payout-stats article span,.payout-stats article small{color:#92939b;font-size:10px}
+.payout-stats article strong{font:700 23px Manrope,sans-serif;letter-spacing:-.7px}
+.payout-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:15px}
+.payout-request-panel,.bank-account-panel,.payout-history-panel{padding:19px}
+.payout-ready,.bank-demo-tag{padding:5px 8px;border-radius:20px;background:#29251f;color:#f3a16e;font-size:9px;font-weight:700;white-space:nowrap}
+.payout-available{display:grid;gap:7px;margin:15px 0 19px;padding:15px;background:#222329;border:1px solid #34353c;border-radius:7px}
+.payout-available span,.payout-hint{font-size:10px;color:#92939b}
+.payout-available strong{font:700 25px Manrope,sans-serif}
+.payout-request-panel .amount-input-wrap{margin-top:0}
+.payout-submit{width:100%;margin-top:16px}
+.payout-disclaimer{font-size:9px;line-height:1.6;color:#777982;margin:13px 0 0}
+.bank-account-icon{width:39px;height:39px;border-radius:9px;background:#29251f;color:#ff9a5b;display:grid;place-items:center;font-size:19px;margin:17px 0 12px}
+.bank-name{display:block;font:700 14px Manrope,sans-serif}
+.bank-account-type{display:block;color:#92939b;font-size:10px;margin-top:4px}
+.bank-account-number{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #2d2e33;font-size:10px}
+.bank-account-number span{color:#92939b}.bank-account-number strong{text-align:right;font-weight:600}
+.bank-account-panel .text-action{margin-top:15px}
+.payout-history-panel{margin-bottom:14px}
+.payout-history-filters select{padding:8px 10px;border:1px solid #383940;border-radius:6px;background:#222329;color:#ddd;font-size:10px}
+.payout-table{width:100%;border-collapse:collapse;white-space:nowrap}
+.payout-table th{text-align:left;padding:12px 13px;color:#777982;font-size:9px;letter-spacing:.7px;font-weight:700;border-bottom:1px solid #303137}
+.payout-table td{padding:14px 13px;border-bottom:1px solid #292a2f;color:#c8c8ce;font-size:10px}
+.payout-table tr:last-child td{border-bottom:0}
+.payout-id{display:block;color:#f0f0f2;font-weight:600}.payout-sub{display:block;color:#777982;font-size:9px;margin-top:4px}
+.payout-status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:600}
+.payout-status.paid{background:#193027;color:#73cda2}.payout-status.processing{background:#33291c;color:#e5b36f}.payout-status.failed{background:#382326;color:#e88b91}
+@media(max-width:800px){.payout-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.payout-stats{grid-template-columns:1fr;gap:8px}.payout-stats article{padding:13px}.payout-stats article strong{font-size:20px}.payout-request-panel,.bank-account-panel,.payout-history-panel{padding:14px}.payout-table td,.payout-table th{padding:12px 10px}}
