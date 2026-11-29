@@ -131,6 +131,27 @@
           <p class="transactions-disclaimer">Demo payment links do not accept payments. A secure hosted checkout page will be added when the payment API and provider integration are built.</p>
         </section>
 
+        <section id="analytics-view" class="analytics-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Analytics use illustrative sample transactions, not live merchant activity.</span></div>
+          <div class="analytics-toolbar"><div><span class="analytics-period-label">REPORTING PERIOD</span><strong id="analytics-period-caption">Last 30 days</strong></div><select id="analytics-range" aria-label="Analytics reporting period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+          <div class="analytics-stats">
+            <article><span>Gross payment volume</span><strong id="analytics-volume">R 0.00</strong><small>Successful payments</small></article>
+            <article><span>Successful payments</span><strong id="analytics-count">0</strong><small>Completed transactions</small></article>
+            <article><span>Average transaction</span><strong id="analytics-average">R 0.00</strong><small>Per successful payment</small></article>
+            <article><span>Payment success rate</span><strong id="analytics-success-rate">0%</strong><small id="analytics-attempts">0 payment attempts</small></article>
+          </div>
+          <div class="analytics-main-grid">
+            <section class="panel analytics-volume-panel"><div class="panel-header"><div><h2>Payment volume</h2><p>Successful payment value over the selected period.</p></div><span class="analytics-legend"><i></i> Volume</span></div>
+              <div class="analytics-chart-wrap"><div class="analytics-y-labels"><span>R 3k</span><span>R 2k</span><span>R 1k</span><span>R 0</span></div><div class="analytics-chart-area"><div class="analytics-gridline g1"></div><div class="analytics-gridline g2"></div><div class="analytics-gridline g3"></div><svg id="analytics-volume-chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Illustrative payment volume chart"><path class="analytics-area-path" d="M0 150 L100 125 L200 140 L300 80 L400 105 L500 55 L600 72 L700 20 L700 190 L0 190Z"/><path class="analytics-line-path" d="M0 150 L100 125 L200 140 L300 80 L400 105 L500 55 L600 72 L700 20"/></svg><div class="analytics-x-labels"><span id="analytics-x-start">30 Oct</span><span>Trend</span><span id="analytics-x-end">29 Nov</span></div></div></div>
+            </section>
+            <section class="panel analytics-status-panel"><div class="panel-header"><div><h2>Payment outcomes</h2><p>Breakdown by transaction status.</p></div></div><div class="outcome-total"><strong id="outcome-total">0</strong><span>Payment attempts</span></div><div class="outcome-bar"><i id="outcome-success"></i><i id="outcome-pending"></i><i id="outcome-failed"></i><i id="outcome-refunded"></i></div>
+              <div class="outcome-row"><span><i class="outcome-dot outcome-green"></i>Successful</span><strong id="outcome-success-count">0</strong></div><div class="outcome-row"><span><i class="outcome-dot outcome-amber"></i>Pending</span><strong id="outcome-pending-count">0</strong></div><div class="outcome-row"><span><i class="outcome-dot outcome-red"></i>Failed</span><strong id="outcome-failed-count">0</strong></div><div class="outcome-row"><span><i class="outcome-dot outcome-grey"></i>Refunded</span><strong id="outcome-refunded-count">0</strong></div>
+            </section>
+          </div>
+          <div class="analytics-bottom-grid"><section class="panel analytics-method-panel"><div class="panel-header"><div><h2>Payment methods</h2><p>Successful volume by method.</p></div></div><div id="analytics-method-list"></div></section>
+            <section class="panel analytics-insights-panel"><div class="panel-header"><div><h2>Performance snapshot</h2><p>Key figures for this reporting period.</p></div></div><div class="insight-row"><span>Highest transaction</span><strong id="analytics-highest">R 0.00</strong></div><div class="insight-row"><span>Lowest transaction</span><strong id="analytics-lowest">R 0.00</strong></div><div class="insight-row"><span>Refunded value</span><strong id="analytics-refunds">R 0.00</strong></div><div class="insight-row"><span>Pending value</span><strong id="analytics-pending-value">R 0.00</strong></div></section></div>
+          <p class="transactions-disclaimer">Figures are calculated from sample transaction records. Live reporting and downloadable analytics will be connected to the Shift API later.</p>
+        </section>
         <section id="payouts-view" class="payouts-view" hidden>
           <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Payout figures and bank details below are illustrative. No funds can be withdrawn and no bank transfer will be made.</span></div>
           <div class="payout-stats">
