@@ -80,6 +80,37 @@
         </section>
         <footer class="page-footer"><span>© 2026 Shift Financial Technologies</span><span><i></i> All systems operational <b>·</b> Preview dashboard</span></footer>
         </div>
+
+        <section id="transactions-view" class="transactions-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> These are sample transactions for the Shift demo workspace. No live payment provider or merchant ledger is connected.</span></div>
+          <div class="transaction-stats">
+            <article><span>Total transactions</span><strong id="tx-total">8</strong><small>All recorded demo attempts</small></article>
+            <article><span>Successful volume</span><strong id="tx-volume">R 0.00</strong><small>Successful transactions only</small></article>
+            <article><span>Successful payments</span><strong id="tx-success">0</strong><small>Completed successfully</small></article>
+            <article><span>Needs attention</span><strong id="tx-attention">0</strong><small>Pending or failed payments</small></article>
+          </div>
+          <div class="transactions-toolbar">
+            <label class="transaction-search"><span>⌕</span><input id="transaction-search" type="search" placeholder="Search customer, payment ID or reference" aria-label="Search transactions"></label>
+            <select id="transaction-status" aria-label="Filter by status">
+              <option value="all">All statuses</option><option value="successful">Successful</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="refunded">Refunded</option>
+            </select>
+            <select id="transaction-method" aria-label="Filter by payment method">
+              <option value="all">All methods</option><option value="card">Card</option><option value="instant-eft">Instant EFT</option><option value="payment-link">Payment link</option>
+            </select>
+            <button class="button button-secondary" id="transactions-export">↓ Export CSV</button>
+          </div>
+          <div class="panel all-transactions-panel">
+            <div class="panel-header"><div><h2>All transactions</h2><p>Search and review every payment attempt in this workspace.</p></div><span class="table-count" id="transaction-count">8 transactions</span></div>
+            <div class="table-scroll">
+              <table class="all-transactions-table">
+                <thead><tr><th>PAYMENT / CUSTOMER</th><th>DATE &amp; TIME</th><th>METHOD</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead>
+                <tbody id="all-transactions-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-transactions" id="transactions-empty" hidden><strong>No transactions found</strong><span>Try changing your search or filters.</span><button class="text-action" id="clear-transaction-filters">Clear filters</button></div>
+          </div>
+          <p class="transactions-disclaimer">Transaction records shown here are illustrative. Live transaction history, refunds and settlement status will be connected to the Shift API and database in a later stage.</p>
+        </section>
         <section id="payment-links-view" class="payment-links-view" hidden>
           <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Payment links are saved in this browser only. Checkout and real payment collection are not connected yet.</span></div>
           <div class="link-stats">
