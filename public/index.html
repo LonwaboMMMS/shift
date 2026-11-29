@@ -79,8 +79,40 @@
           </tbody></table></div>
         </section>
         <footer class="page-footer"><span>© 2026 Shift Financial Technologies</span><span><i></i> All systems operational <b>·</b> Preview dashboard</span></footer>
+        </div>
+        <section id="payment-links-view" class="payment-links-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Payment links are saved in this browser only. Checkout and real payment collection are not connected yet.</span></div>
+          <div class="link-stats">
+            <article><span>Total links</span><strong id="links-total">3</strong><small>Created in this demo workspace</small></article>
+            <article><span>Active links</span><strong id="links-active">2</strong><small>Available to share</small></article>
+            <article><span>Payments received</span><strong id="links-payments">0</strong><small>Demo links have no live payments</small></article>
+          </div>
+          <div class="links-toolbar">
+            <div class="link-search"><span>⌕</span><input id="link-search" type="search" placeholder="Search payment links" aria-label="Search payment links"></div>
+            <select id="link-status-filter" aria-label="Filter payment links"><option value="all">All statuses</option><option value="active">Active</option><option value="paused">Paused</option></select>
+            <button class="button button-primary" id="new-payment-link">＋ Create payment link</button>
+          </div>
+          <div class="panel links-panel">
+            <div class="panel-header"><div><h2>Your payment links</h2><p>Create a link and share it with customers to request payment.</p></div><span class="table-count" id="links-count">3 links</span></div>
+            <div class="table-scroll"><table class="links-table"><thead><tr><th>LINK</th><th>AMOUNT</th><th>CREATED</th><th>STATUS</th><th></th></tr></thead><tbody id="payment-links-body"></tbody></table></div>
+            <div class="empty-transactions" id="links-empty" hidden><strong>No payment links found</strong><span>Try another search or create a new link.</span><button class="text-action" id="clear-link-filters">Clear filters</button></div>
+          </div>
+          <p class="transactions-disclaimer">Demo payment links do not accept payments. A secure hosted checkout page will be added when the payment API and provider integration are built.</p>
+        </section>
       </div>
     </main>
+  </div>
+  <div class="modal-overlay" id="link-modal" hidden>
+    <form class="link-modal" id="payment-link-form">
+      <div class="modal-heading"><div><p class="eyebrow">PAYMENT LINKS</p><h2 id="link-modal-title">Create payment link</h2><p>Set up a link to request payment from a customer.</p></div><button type="button" class="modal-close" id="close-link-modal" aria-label="Close">×</button></div>
+      <label class="field-label" for="link-title">Link name <span>*</span></label><input class="form-control" id="link-title" name="title" maxlength="80" placeholder="e.g. Website design deposit" required>
+      <label class="field-label" for="link-description">Description <small>Optional</small></label><textarea class="form-control" id="link-description" name="description" maxlength="240" rows="3" placeholder="Tell your customer what this payment is for"></textarea>
+      <label class="field-label">Payment amount</label><div class="amount-type"><label><input type="radio" name="amount-type" value="fixed" checked> Fixed amount</label><label><input type="radio" name="amount-type" value="customer"> Customer enters amount</label></div>
+      <div class="amount-input-wrap" id="fixed-amount-wrap"><span>R</span><input class="form-control" id="link-amount" name="amount" type="number" min="1" step="0.01" placeholder="0.00"></div>
+      <div class="form-hint" id="amount-hint">The customer will pay this exact amount.</div>
+      <label class="field-label" for="link-reference">Reference <small>Optional</small></label><input class="form-control" id="link-reference" name="reference" maxlength="40" placeholder="e.g. INV-2026-001">
+      <div class="modal-actions"><button type="button" class="button button-secondary" id="cancel-link">Cancel</button><button type="submit" class="button button-primary">Create link</button></div>
+    </form>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>
