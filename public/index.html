@@ -152,6 +152,48 @@
             <section class="panel analytics-insights-panel"><div class="panel-header"><div><h2>Performance snapshot</h2><p>Key figures for this reporting period.</p></div></div><div class="insight-row"><span>Highest transaction</span><strong id="analytics-highest">R 0.00</strong></div><div class="insight-row"><span>Lowest transaction</span><strong id="analytics-lowest">R 0.00</strong></div><div class="insight-row"><span>Refunded value</span><strong id="analytics-refunds">R 0.00</strong></div><div class="insight-row"><span>Pending value</span><strong id="analytics-pending-value">R 0.00</strong></div></section></div>
           <p class="transactions-disclaimer">Figures are calculated from sample transaction records. Live reporting and downloadable analytics will be connected to the Shift API later.</p>
         </section>
+        <section id="developers-view" class="developers-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Developer preview</strong> These tools are illustrative only. Shift does not yet issue valid API credentials, accept API requests or deliver webhook events.</span></div>
+          <div class="developer-env-bar">
+            <div><span class="analytics-period-label">CURRENT ENVIRONMENT</span><strong id="developer-env-label">Test environment</strong><small>Use test credentials while building your integration.</small></div>
+            <div class="developer-env-switch"><button class="env-choice active" data-env="test" type="button">Test</button><button class="env-choice" data-env="live" type="button" disabled title="Live mode is not available yet">Live · Soon</button></div>
+          </div>
+          <div class="developer-overview">
+            <article class="panel developer-card"><div class="developer-card-icon">⌘</div><span>API status</span><strong><i class="developer-status-dot"></i> Preview only</strong><small>API endpoints are not connected to payment processing.</small></article>
+            <article class="panel developer-card"><div class="developer-card-icon">↗</div><span>API version</span><strong>v1 (planned)</strong><small>Versioned endpoints are being prepared.</small></article>
+            <article class="panel developer-card"><div class="developer-card-icon">⌁</div><span>Webhook delivery</span><strong>Not connected</strong><small>Events will be delivered after backend setup.</small></article>
+          </div>
+          <section class="panel developer-section">
+            <div class="panel-header"><div><h2>API credentials</h2><p>Use keys to authenticate requests from your server.</p></div><button class="button button-primary" id="create-api-key" type="button">＋ Create test key</button></div>
+            <div class="key-warning"> <strong>Keep secret keys private.</strong> Never expose secret keys in browser code, public repositories or mobile apps. Real key issuance and server-side storage are not implemented yet.</div>
+            <div class="api-key-list" id="api-key-list">
+              <div class="api-key-row"><div class="api-key-info"><span class="key-type">PUBLISHABLE KEY <i>TEST</i></span><strong>pk_test_shift_demo_••••••••••••</strong><small>Demo publishable key · Not valid for API requests</small></div><button class="button button-secondary" type="button" data-copy-demo="pk_test_shift_demo_not_a_real_key">Copy sample</button></div>
+              <div class="api-key-row"><div class="api-key-info"><span class="key-type">SECRET KEY <i>TEST</i></span><strong>sk_test_••••••••••••••••</strong><small>Placeholder only · No secret has been issued</small></div><span class="key-placeholder">Not issued</span></div>
+            </div>
+            <p class="developer-footnote">The sample publishable key is a documentation placeholder. Do not use it in a real integration.</p>
+          </section>
+          <section class="panel developer-section">
+            <div class="panel-header"><div><h2>Webhooks</h2><p>Configure an HTTPS endpoint to receive payment events (planned).</p></div><button class="button button-secondary" id="add-webhook" type="button">＋ Add endpoint</button></div>
+            <div class="webhook-form-wrap" id="webhook-form-wrap" hidden>
+              <form id="webhook-form" class="webhook-form">
+                <label class="settings-field">Endpoint URL<input class="form-control" name="url" type="url" placeholder="https://example.com/webhooks/shift" required></label>
+                <label class="settings-field">Description<input class="form-control" name="description" maxlength="80" placeholder="e.g. Store payment updates"></label>
+                <div class="webhook-form-actions"><button class="button button-secondary" id="cancel-webhook" type="button">Cancel</button><button class="button button-primary" type="submit">Add endpoint</button></div>
+              </form>
+            </div>
+            <div id="webhook-list" class="webhook-list"><div class="developer-empty"><strong>No webhook endpoints</strong><span>Add an HTTPS endpoint to prepare your integration. No events will be sent in preview mode.</span></div></div>
+            <div class="webhook-events"><strong>Available event types (planned)</strong><div><span>payment.succeeded</span><span>payment.failed</span><span>payment.pending</span><span>refund.created</span><span>payout.paid</span></div></div>
+          </section>
+          <section class="panel developer-section">
+            <div class="panel-header"><div><h2>Quick start</h2><p>Example request structure for the planned Shift API.</p></div><span class="settings-tag">API V1 · DRAFT</span></div>
+            <div class="api-doc-callout"><strong>Base URL</strong><code>https://api.shift.example/v1</code><small>This is a reserved example address, not a live API hostname.</small></div>
+            <div class="code-sample-tabs"><button class="code-tab active" data-code-tab="curl" type="button">cURL</button><button class="code-tab" data-code-tab="node" type="button">Node.js</button></div>
+            <pre class="developer-code"><code id="developer-code-sample">curl https://api.shift.example/v1/health \
+  -H "Authorization: Bearer YOUR_SECRET_KEY"</code></pre>
+            <button class="text-action" id="copy-code-sample" type="button">Copy example</button>
+          </section>
+          <p class="transactions-disclaimer">Before going live, Shift needs authenticated merchant accounts, server-side API key management, request signing, webhook signatures, rate limiting, audit logs and a connected regulated payment provider. Do not put real customer or payment data through this preview.</p>
+        </section>
         <section id="settings-view" class="settings-view" hidden>
           <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Settings are saved in this browser only. They are not yet connected to a merchant account or Shift database.</span></div>
           <div class="settings-layout">
