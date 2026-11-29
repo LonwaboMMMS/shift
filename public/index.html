@@ -130,6 +130,40 @@
           </div>
           <p class="transactions-disclaimer">Demo payment links do not accept payments. A secure hosted checkout page will be added when the payment API and provider integration are built.</p>
         </section>
+
+        <section id="payouts-view" class="payouts-view" hidden>
+          <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> Payout figures and bank details below are illustrative. No funds can be withdrawn and no bank transfer will be made.</span></div>
+          <div class="payout-stats">
+            <article><span>Available for payout</span><strong>R 24,580.00</strong><small>Illustrative demo balance</small></article>
+            <article><span>Processing</span><strong>R 8,750.00</strong><small>2 demo payouts in progress</small></article>
+            <article><span>Paid out this month</span><strong>R 32,400.00</strong><small>Sample settlement activity</small></article>
+          </div>
+          <div class="payout-layout">
+            <section class="panel payout-request-panel">
+              <div class="panel-header"><div><h2>Request a payout</h2><p>Transfer your available Shift balance to your bank account.</p></div><span class="payout-ready">Demo balance</span></div>
+              <div class="payout-available"><span>Available balance</span><strong>R 24,580.00</strong></div>
+              <label class="field-label" for="payout-amount">Payout amount</label>
+              <div class="amount-input-wrap"><span>R</span><input class="form-control" id="payout-amount" type="number" min="1" max="24580" step="0.01" placeholder="0.00"></div>
+              <div class="payout-hint">Minimum payout: R 50.00 · Demo processing fee: R 0.00</div>
+              <button class="button button-primary payout-submit" id="request-payout">Request payout</button>
+              <p class="payout-disclaimer">This is a front-end preview. Submitting creates a sample request in this page only; it does not initiate a real transfer.</p>
+            </section>
+            <section class="panel bank-account-panel">
+              <div class="panel-header"><div><h2>Payout account</h2><p>Where your settlements are sent.</p></div><span class="bank-demo-tag">DEMO</span></div>
+              <div class="bank-account-icon">▤</div><strong class="bank-name">Example Bank</strong><span class="bank-account-type">Business cheque account</span>
+              <div class="bank-account-number"><span>Account number</span><strong>•••• •••• 4821</strong></div>
+              <div class="bank-account-number"><span>Account holder</span><strong>Sample Merchant (Pty) Ltd</strong></div>
+              <button class="text-action" id="edit-payout-account" type="button">Manage payout account ↗</button>
+              <p class="payout-disclaimer">Placeholder bank details. Add verified merchant banking details during onboarding.</p>
+            </section>
+          </div>
+          <section class="panel payout-history-panel">
+            <div class="panel-header"><div><h2>Payout history</h2><p>Review previous and upcoming settlements.</p></div><div class="payout-history-filters"><select id="payout-status-filter" aria-label="Filter payouts"><option value="all">All statuses</option><option value="processing">Processing</option><option value="paid">Paid</option><option value="failed">Failed</option></select></div></div>
+            <div class="table-scroll"><table class="payout-table"><thead><tr><th>PAYOUT ID</th><th>REQUESTED</th><th>BANK ACCOUNT</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="payout-history-body"></tbody></table></div>
+            <div class="empty-transactions" id="payouts-empty" hidden><strong>No payouts found</strong><span>Try another status filter.</span></div>
+          </section>
+          <p class="transactions-disclaimer">Payouts shown are sample records only. Real settlement scheduling, bank verification, fees and transfer status require a regulated payment/settlement partner and a connected merchant ledger.</p>
+        </section>
       </div>
     </main>
   </div>
