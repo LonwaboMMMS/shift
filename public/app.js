@@ -158,8 +158,40 @@
     }
   }
 
+
+  const payouts = [
+    {id:'PAY-000284',date:'2026-11-29',account:'•••• 4821',amount:875000,status:'processing'},
+    {id:'PAY-000283',date:'2026-11-27',account:'•••• 4821',amount:1250000,status:'processing'},
+    {id:'PAY-000282',date:'2026-11-24',account:'•••• 4821',amount:640000,status:'paid'},
+    {id:'PAY-000281',date:'2026-11-20',account:'•••• 4821',amount:420000,status:'paid'},
+    {id:'PAY-000280',date:'2026-11-16',account:'•••• 4821',amount:210000,status:'failed'}
+  ];
+  function renderPayouts(){
+    const filter=document.getElementById('payout-status-filter').value;
+    const rows=payouts.filter(item=>filter==='all'||item.status===filter);
+    document.getElementById('payout-history-body').innerHTML=rows.map(item=>`<tr>
+      <td><span class="payout-id">${item.id}</span><span class="payout-sub">Bank transfer</span></td>
+      <td>${new Date(item.date+'T12:00:00').toLocaleDateString('en-ZA',{day:'2-digit',month:'short',year:'numeric'})}</td>
+      <td>${item.account}</td><td class="amount-cell">${money(item.amount)}</td>
+      <td><span class="payout-status ${item.status}">${statusLabel(item.status)}</span></td></tr>`).join('');
+    document.getElementById('payouts-empty').hidden=rows.length!==0;
+    document.querySelector('.payout-table').style.display=rows.length?'':'none';
+  }
+  function requestDemoPayout(){
+    const field=document.getElementById('payout-amount');
+    const amount=Math.round(Number(field.value)*100);
+    if(!Number.isFinite(amount)||amount<5000){notify('Enter at least R 50.00.');return;}
+    if(amount>2458000){notify('Amount exceeds the available demo balance.');return;}
+    const id='PAY-'+String(Date.now()).slice(-6);
+    payouts.unshift({id,date:new Date().toISOString().slice(0,10),account:'•••• 4821',amount,status:'processing'});
+    field.value='';
+    document.getElementById('payout-status-filter').value='all';
+    renderPayouts();
+    notify('Demo payout request added. No money was transferred.');
+  }
+
   function switchView(view) {
-    if (!['overview','transactions','payment-links'].includes(view)) {
+    if (!['overview','transactions','payment-links','payouts'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -171,15 +203,20 @@
     document.getElementById('overview-view').hidden=view!=='overview';
     document.getElementById('transactions-view').hidden=view!=='transactions';
     document.getElementById('payment-links-view').hidden=view!=='payment-links';
+    document.getElementById('payouts-view').hidden=view!=='payouts';
     document.getElementById('export-button').hidden=view!=='overview';
     document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
     if(view==='transactions')renderTransactions();
     if(view==='payment-links')renderPaymentLinks();
+    if(view==='payouts')renderPayouts();
   }
 
   document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
   document.getElementById('create-link-button').addEventListener('click',openLinkModal);
+  document.getElementById('request-payout').addEventListener('click',requestDemoPayout);
+  document.getElementById('payout-status-filter').addEventListener('change',renderPayouts);
+  document.getElementById('edit-payout-account').addEventListener('click',()=>notify('Bank account management will be available during merchant onboarding.'));
   document.getElementById('new-payment-link').addEventListener('click',openLinkModal);
   document.getElementById('close-link-modal').addEventListener('click',closeLinkModal);
   document.getElementById('cancel-link').addEventListener('click',closeLinkModal);
