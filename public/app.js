@@ -205,7 +205,7 @@
   }
 
   function switchView(view) {
-    if (!['overview','transactions','payment-links','payouts','analytics'].includes(view)) {
+    if (!['overview','transactions','payment-links','payouts','analytics','settings'].includes(view)) {
       notify(labels[view][0] + ' is queued for the next build step.');
       document.getElementById('sidebar').classList.remove('open');
       return;
@@ -219,6 +219,7 @@
     document.getElementById('payment-links-view').hidden=view!=='payment-links';
     document.getElementById('payouts-view').hidden=view!=='payouts';
     document.getElementById('analytics-view').hidden=view!=='analytics';
+    document.getElementById('settings-view').hidden=view!=='settings';
     document.getElementById('export-button').hidden=view!=='overview';
     document.getElementById('create-link-button').hidden=!['overview','payment-links'].includes(view);
     document.getElementById('sidebar').classList.remove('open');
@@ -257,6 +258,40 @@
   if (clearTransactionFilters) clearTransactionFilters.addEventListener('click',()=>{document.getElementById('transaction-search').value='';document.getElementById('transaction-status').value='all';document.getElementById('transaction-method').value='all';renderTransactions();});
   document.getElementById('dismiss-notice').addEventListener('click',()=>document.querySelector('.demo-notice').remove());
   document.getElementById('chart-range').addEventListener('change',event=>notify('Showing illustrative '+(event.target.value==='7'?'7 days':event.target.value==='30'?'30 days':'90 days')+' activity. Live reporting is not connected yet.'));
+
+
+  // Settings preview: persist non-sensitive preferences in this browser only.
+  const settingsStorageKey='shift-demo-settings-v1';
+  function loadSettings(){
+    try{return JSON.parse(localStorage.getItem(settingsStorageKey)||'{}');}catch{return {};}
+  }
+  function saveSettingsForm(form,key){
+    const values=Object.fromEntries(new FormData(form).entries());
+    const saved=loadSettings();saved[key]=values;localStorage.setItem(settingsStorageKey,JSON.stringify(saved));
+    notify('Settings saved in this browser preview.');
+  }
+  function restoreSettings(){
+    const saved=loadSettings();
+    [['profile','profile-settings-form'],['business','business-settings-form']].forEach(([key,id])=>{
+      const form=document.getElementById(id),values=saved[key]||{};
+      Object.entries(values).forEach(([name,value])=>{const field=form.elements.namedItem(name);if(field)field.value=value;});
+    });
+    Object.entries(saved.notifications||{}).forEach(([name,value])=>{const field=document.querySelector('[data-settings-panel="notifications"] [name="'+name+'"]');if(field)field.checked=value==='true';});
+  }
+  document.querySelectorAll('[data-settings-tab]').forEach(button=>button.addEventListener('click',()=>{
+    const tab=button.dataset.settingsTab;
+    document.querySelectorAll('[data-settings-tab]').forEach(item=>item.classList.toggle('active',item===button));
+    document.querySelectorAll('[data-settings-panel]').forEach(panel=>panel.hidden=panel.dataset.settingsPanel!==tab);
+  }));
+  document.getElementById('profile-settings-form').addEventListener('submit',event=>{event.preventDefault();saveSettingsForm(event.currentTarget,'profile');});
+  document.getElementById('business-settings-form').addEventListener('submit',event=>{event.preventDefault();saveSettingsForm(event.currentTarget,'business');});
+  document.getElementById('save-notifications').addEventListener('click',()=>{
+    const values={};document.querySelectorAll('[data-settings-panel="notifications"] input[type="checkbox"]').forEach(field=>values[field.name]=String(field.checked));
+    const saved=loadSettings();saved.notifications=values;localStorage.setItem(settingsStorageKey,JSON.stringify(saved));notify('Notification preferences saved.');
+  });
+  document.getElementById('security-password').addEventListener('click',()=>notify('Secure password management will be available when account authentication is connected.'));
+  document.getElementById('security-api').addEventListener('click',()=>switchView('developers'));
+  restoreSettings();
 
   document.addEventListener('click',event=>{if(sidebar && sidebar.classList.contains('open')&&!sidebar.contains(event.target)&&!event.target.closest('#mobile-menu'))sidebar.classList.remove('open');});
 })();
