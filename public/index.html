@@ -3,27 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Shift — Payments infrastructure</title>
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Shift merchant dashboard">
+  <title>Overview — Shift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/">SHIFT<span>.</span></a><span class="status">PLATFORM FOUNDATION</span></header>
-  <main class="hero">
-    <p class="eyebrow">PAYMENTS INFRASTRUCTURE</p>
-    <h1>Money moves.<br><span>With Shift.</span></h1>
-    <p class="intro">A new payment platform is taking shape.</p>
-    <section class="modules" aria-label="Platform modules">
-      <article><span>01</span><h2>Payment API</h2><p>Payment orchestration and developer integration.</p></article>
-      <article><span>02</span><h2>Merchant dashboard</h2><p>Merchant activity, balances and settings.</p></article>
-      <article><span>03</span><h2>Payment links</h2><p>Hosted payment pages and link management.</p></article>
-      <article><span>04</span><h2>Commission system</h2><p>Fees, rates and calculation rules.</p></article>
-      <article><span>05</span><h2>Merchant onboarding</h2><p>Registration, verification and review.</p></article>
-      <article><span>06</span><h2>Payout interface</h2><p>Payout requests and status tracking.</p></article>
-      <article><span>07</span><h2>Transaction ledger</h2><p>Auditable financial records and balances.</p></article>
-    </section>
-  </main>
-  <footer>SHIFT · BUILDING THE FOUNDATION</footer>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Shift home"><span class="brand-mark">S</span><span>shift<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="transactions"><span class="nav-icon">⇄</span>Transactions</button>
+        <button class="nav-link" data-view="payment-links"><span class="nav-icon">↗</span>Payment links</button>
+        <button class="nav-link" data-view="payouts"><span class="nav-icon">⇧</span>Payouts</button>
+        <button class="nav-link" data-view="analytics"><span class="nav-icon">▥</span>Analytics</button>
+      </nav>
+      <div class="workspace-label manage-label">MANAGE</div>
+      <nav class="main-nav" aria-label="Management navigation">
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <button class="nav-link" data-view="developers"><span class="nav-icon">⌘</span>Developers</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><div><strong>Need a hand?</strong><span>Visit the help centre</span></div><span class="help-arrow">↗</span></div>
+        <button class="profile-button" type="button" aria-label="Account menu"><span class="avatar">S</span><span class="profile-copy"><strong>Sample Merchant</strong><small>Demo account</small></span><span class="profile-more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="environment"><i></i> Test environment</span><button class="icon-button" aria-label="Notifications">♧<em></em></button><span class="top-avatar">S</span></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading">
+          <div><p class="eyebrow" id="page-eyebrow">MONDAY, 29 NOVEMBER 2026</p><h1 id="page-title">Good afternoon<span>.</span></h1><p class="page-subtitle" id="page-subtitle">Here's what's happening with your payments today.</p></div>
+          <div class="heading-actions"><button class="button button-secondary" id="export-button">↓ <span>Export</span></button><button class="button button-primary" id="create-link-button">＋ <span>Create payment link</span></button></div>
+        </section>
+
+        <div class="demo-notice"><span class="notice-symbol">i</span><span><strong>Preview mode</strong> You're viewing sample dashboard data. No real payments or balances are being processed.</span><button id="dismiss-notice" aria-label="Dismiss notice">×</button></div>
+
+        <section class="metric-grid" aria-label="Account summary">
+          <article class="metric-card balance-card"><div class="metric-top"><span>Available balance</span><span class="metric-icon">◈</span></div><div class="metric-value"><span class="currency">R</span><span>24,580</span><span class="decimal">.00</span></div><div class="metric-foot"><span class="positive-dot"></span> Demo balance <span class="metric-muted">· Updated just now</span></div><div class="balance-actions"><button class="button button-light" data-view="payouts">Withdraw funds <span>↗</span></button><button class="text-action" data-view="transactions">View activity</button></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Total processed</span><span class="metric-icon">↗</span></div><div class="metric-value"><span class="currency">R</span><span>86,420</span><span class="decimal">.50</span></div><div class="metric-foot"><span class="trend">↗ 12.8%</span><span class="metric-muted">vs. previous 30 days</span></div><div class="sparkline" aria-hidden="true"><i style="height:28%"></i><i style="height:42%"></i><i style="height:35%"></i><i style="height:58%"></i><i style="height:48%"></i><i style="height:67%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:74%"></i><i style="height:100%"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Successful payments</span><span class="metric-icon">✓</span></div><div class="metric-value"><span>1,284</span></div><div class="metric-foot"><span class="trend">↗ 8.4%</span><span class="metric-muted">vs. previous 30 days</span></div><div class="metric-bottom-note"><span class="mini-bar"><i></i></span><span>96.2% success rate</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Pending payouts</span><span class="metric-icon">◷</span></div><div class="metric-value"><span class="currency">R</span><span>8,750</span><span class="decimal">.00</span></div><div class="metric-foot"><span class="pending-dot"></span>2 payouts processing</div><div class="metric-bottom-note"><button class="inline-link" data-view="payouts">View payout details ↗</button></div></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel activity-panel">
+            <div class="panel-header"><div><h2>Payment activity</h2><p>Monitor your processed payment volume.</p></div><select id="chart-range" aria-label="Payment activity period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+            <div class="chart-summary"><strong>R 86,420.50</strong><span class="trend">↗ 12.8%</span><small>compared to previous period</small></div>
+            <div class="chart" role="img" aria-label="Sample payment volume chart"><div class="chart-y"><span>R30k</span><span>R20k</span><span>R10k</span><span>R0</span></div><div class="chart-plot"><div class="grid-line line-1"></div><div class="grid-line line-2"></div><div class="grid-line line-3"></div><svg viewBox="0 0 700 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff812e" stop-opacity=".25"/><stop offset="100%" stop-color="#ff812e" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0 150 C35 140 45 115 80 125 S130 145 160 108 S210 120 240 92 S285 110 320 82 S365 100 400 66 S445 90 480 72 S525 80 560 42 S610 65 640 30 S680 38 700 12 L700 190 L0 190Z"/><path class="chart-line" d="M0 150 C35 140 45 115 80 125 S130 145 160 108 S210 120 240 92 S285 110 320 82 S365 100 400 66 S445 90 480 72 S525 80 560 42 S610 65 640 30 S680 38 700 12"/></svg><div class="chart-x"><span>01 Nov</span><span>07 Nov</span><span>14 Nov</span><span>21 Nov</span><span>29 Nov</span></div></div></div>
+            <div class="chart-legend"><span><i></i> Payment volume</span><span class="chart-legend-muted">Illustrative data</span></div>
+          </article>
+
+          <article class="panel methods-panel"><div class="panel-header"><div><h2>Payment methods</h2><p>How customers are paying.</p></div><button class="more-button" aria-label="More payment method options">•••</button></div><div class="method-total"><strong>1,335</strong><span>Payment attempts</span></div><div class="method-stack"><i class="method-card"></i><i class="method-eft"></i><i class="method-other"></i></div><div class="method-row"><span><i class="legend-dot card-dot"></i>Card</span><strong>68% <small>908</small></strong></div><div class="method-row"><span><i class="legend-dot eft-dot"></i>Instant EFT</span><strong>24% <small>320</small></strong></div><div class="method-row"><span><i class="legend-dot other-dot"></i>Other</span><strong>8% <small>107</small></strong></div></article>
+        </section>
+
+        <section class="panel transactions-panel">
+          <div class="panel-header transactions-heading"><div><h2>Recent transactions</h2><p>A quick look at your latest payment activity.</p></div><button class="inline-link" data-view="transactions">View all transactions ↗</button></div>
+          <div class="table-scroll"><table><thead><tr><th>PAYMENT</th><th>DATE</th><th>METHOD</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recent-transactions">
+            <tr><td><span class="customer-avatar av-one">TM</span><span class="customer-name">Thando M.</span><small class="transaction-id">SHF-008421</small></td><td>29 Nov, 14:32</td><td><span class="method-label">▰ Card</span></td><td class="amount-cell">R 1,250.00</td><td><span class="status-pill success">Successful</span></td></tr>
+            <tr><td><span class="customer-avatar av-two">NK</span><span class="customer-name">Noluthando K.</span><small class="transaction-id">SHF-008420</small></td><td>29 Nov, 13:58</td><td><span class="method-label">⇄ Instant EFT</span></td><td class="amount-cell">R 840.00</td><td><span class="status-pill success">Successful</span></td></tr>
+            <tr><td><span class="customer-avatar av-three">LM</span><span class="customer-name">Lwazi M.</span><small class="transaction-id">SHF-008419</small></td><td>29 Nov, 12:41</td><td><span class="method-label">▰ Card</span></td><td class="amount-cell">R 2,400.00</td><td><span class="status-pill pending">Pending</span></td></tr>
+            <tr><td><span class="customer-avatar av-four">ZA</span><span class="customer-name">Zanele A.</span><small class="transaction-id">SHF-008418</small></td><td>29 Nov, 11:16</td><td><span class="method-label">▰ Card</span></td><td class="amount-cell">R 560.00</td><td><span class="status-pill success">Successful</span></td></tr>
+            <tr><td><span class="customer-avatar av-five">BM</span><span class="customer-name">Bongani M.</span><small class="transaction-id">SHF-008417</small></td><td>28 Nov, 17:05</td><td><span class="method-label">⇄ Instant EFT</span></td><td class="amount-cell">R 1,100.00</td><td><span class="status-pill failed">Failed</span></td></tr>
+          </tbody></table></div>
+        </section>
+        <footer class="page-footer"><span>© 2026 Shift Financial Technologies</span><span><i></i> All systems operational <b>·</b> Preview dashboard</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
 </html>
